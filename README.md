@@ -1,4 +1,5 @@
-# Operating System
+# Operating-System
+## Intro
 Projek ini untuk mensimulasikan
 - Traditional Round Robin (tidak melakukaan CPU Utilization)
 - Dynamic Round Robin (melakukan CPU Utilization)
@@ -43,3 +44,27 @@ Jika:
 * **CPU usage < 40% (q = quantumnya)**: q_new = q + (20%*q)
 * **CPU usage between 40-80%**: q_new = q
 * **CPU usage > 80%**: q_new = q - (20%*q)
+
+<br>
+
+## Cara Pakai
+Cara pakai app ini adalah sebagai berikut (ini contohnya):
+<br>
+
+**python scheduler.py --quantum 100 --utils 60 --proc P1=300 --proc P2=200 --proc P3=100**
+<br>
+
+Penjelasan:
+* **python scheduler.py**: masukin filenya
+* **--quantum 100**: masukin nilai quantumnya
+* **--proc**: ini untuk membuat **Process**, jadi "--proc P1=300" berarti P1 memiliki burst time 300 
+* **--proc P3=100,60/50**: ini maksudnya kalau pakai I/O Bound, jadi kalau I/O Bound ini si CPU dipakai oleh prosess lain daripada dia nunggu suatu prosess yang belum selesai. Tidak bisa ada dua CPU Bound (100 & 60) jika tidak ada satu I/O Bound (50)
+
+<br>
+
+## Kedepannya
+Masih ada yang perlu diperbaiki kayak:
+* belum bisa add Arrival Time
+* apakah sesuai yang diminta (mingdep nanti kita tanya)
+
+setelah dicek lalu sudah benar, kita lanjut ke pembuatan vidio

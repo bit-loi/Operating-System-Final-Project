@@ -51,12 +51,13 @@ Jika:
 Cara pakai app ini adalah sebagai berikut (ini contohnya):
 <br>
 
-**python scheduler.py --quantum 100 --utils 60 --proc P1=300 --proc P2=200 --proc P3=100**
+**python scheduler.py --quantum 100 --utils 30,60,90 --proc P1=300 --proc P2=200 --proc P3=100**
 <br>
 
 Penjelasan:
 * **python scheduler.py**: masukin filenya
 * **--quantum 100**: masukin nilai quantumnya
+* **--utils 30,60,90**: ini itu CPU Utilizationnya, jadi P1 dapat 30%, P2 dapat 60%, & P3 dapat 90%
 * **--proc**: ini untuk membuat **Process**, jadi "--proc P1=300" berarti P1 memiliki burst time 300 
 * **--proc P3=100,60/50**: ini maksudnya kalau pakai I/O Bound, jadi kalau I/O Bound ini si CPU dipakai oleh prosess lain daripada dia nunggu suatu prosess yang belum selesai. Tidak bisa ada dua CPU Bound (100 & 60) jika tidak ada satu I/O Bound (50)
 

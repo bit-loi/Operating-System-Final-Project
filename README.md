@@ -44,6 +44,10 @@ Jika:
 * **CPU usage < 40% (q = quantumnya)**: q_new = q + (20%*q)
 * **CPU usage between 40-80%**: q_new = q
 * **CPU usage > 80%**: q_new = q - (20%*q)
+<br>
+
+ini ada link sheet untuk lihat perhitungan RR Tradisional dengan Dynamic: https://docs.google.com/spreadsheets/d/10hoJCl_YfCbzBsMPM3C_EX7Vj3bvDmodg6lU_6U1th0/edit?usp=sharing
+
 
 <br>
 

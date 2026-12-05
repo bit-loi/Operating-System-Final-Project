@@ -1,5 +1,5 @@
 # Operating-System
-## Intr0
+## Intro
 Projek ini untuk mensimulasikan
 - Traditional Round Robin (tidak melakukaan CPU Utilization)
 - Dynamic Round Robin (melakukan CPU Utilization)

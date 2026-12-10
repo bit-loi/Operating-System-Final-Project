@@ -1,24 +1,24 @@
 # Operating-System
-## Intro
-Projek ini untuk mensimulasikan
-- Traditional Round Robin (tidak melakukaan CPU Utilization)
-- Dynamic Round Robin (melakukan CPU Utilization)
 
-maksudnya CPU Utilization adalah Round Robin sekarang memperhatikan CPU yang dipakai oleh suatu **Process**,
-seperti yang soal minta:
+## Introduction
 
-"Once the quantum expires, obtain the CPU usage and increase or decrease the quantum for the next process based on the CPU
-usage as follows:
+This project simulates:
 
-* CPU usage < 40%, increase quantum by 20% (this is low CPU utilization)
+- **Traditional Round Robin** (does not take CPU utilization into account)
+- **Dynamic Round Robin** (takes CPU utilization into account)
 
-* CPU usage between 40-80%, this is acceptable and the quantum remains the same
+CPU utilization here means that Round Robin now pays attention to the CPU usage of a **process**, as the assignment requires:
 
-* CPU usage > 80%, decrease the quantum by 20% because the CPU utilization is high"
+> "Once the quantum expires, obtain the CPU usage and increase or decrease the quantum for the next process based on the CPU usage as follows:
+>
+> * CPU usage < 40%, increase quantum by 20% (this is low CPU utilization)
+> * CPU usage between 40-80%, this is acceptable and the quantum remains the same
+> * CPU usage > 80%, decrease the quantum by 20% because the CPU utilization is high"
 
 <br>
 
-Jadi nilai **quantum** berubah tergantung dari tingka CPU yang dipakai, misal soal ini!
+So the **quantum** changes depending on the level of CPU usage, for example:
+
 | Process | Arrival Time | Burst Time | Type      | CPU Usage |
 | :-----: | :----------: | :--------: | :-------: | :-------: |
 | P1      | 0 ms         | 300 ms     | CPU-bound | 30%       |
@@ -26,9 +26,11 @@ Jadi nilai **quantum** berubah tergantung dari tingka CPU yang dipakai, misal so
 | P3      | 0 ms         | 100 ms     | CPU-bound | 90%       |
 
 <br><br>
-Jawabannya adalah sebagai berikut:
-| Round | Process | Previous Quantum | CPU Usage | Adjustment | New Quantum | Remaining Burst | Detik | In Line |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+
+The answer is as follows:
+
+| Round | Process | Previous Quantum | CPU Usage | Adjustment | New Quantum | Remaining Burst | Time | In Line |
+| :---: | :-----: | :--------------: | :-------: | :--------: | :---------: | :-------------: | :--: | :-----: |
 | 1 | P1 | 100 | 30% | Increase q | 120 | 200 | 0 | P2, P3, P1 |
 | 2 | P2 | 120 | 60% | Acceptable | 120 | 80 | 100 | P3, P1, P2 |
 | 3 | P3 | 120 | 90% | Decrease q | 96 | 0 | 220 | P1, P2 |
@@ -38,34 +40,71 @@ Jawabannya adalah sebagai berikut:
 
 <br>
 
-Cara ngejawabnya hampir sama dengan RR Tradisional (yang di UTS), namun bedanya nilai **quantum** berubah tergantung dari **CPU Usage**. Perhatikan di Round 1, nilai **quantum** berubah jadi 120. Kenapa?, karena **CPU Utilization** dia 30%, dimana aturannya "*CPU usage < 40%, increase quantum by 20% (this is low CPU utilization)*". Jadi dia 100 + (20%*100) = 120.
+Solving it is almost the same as Traditional RR (the one from the midterm exam), except that the **quantum** value changes depending on **CPU Usage**. Notice that in Round 1 the **quantum** changes to 120. Why? Because its **CPU Utilization** is 30%, and the rule says "*CPU usage < 40%, increase quantum by 20% (this is low CPU utilization)*". So 100 + (20% * 100) = 120.
 
-Jika:
-* **CPU usage < 40% (q = quantumnya)**: q_new = q + (20%*q)
+If:
+
+* **CPU usage < 40% (q = quantum)**: q_new = q + (20% * q)
 * **CPU usage between 40-80%**: q_new = q
-* **CPU usage > 80%**: q_new = q - (20%*q)
-<br>
-<br>
-
-## Cara Pakai
-Cara pakai app ini adalah sebagai berikut (ini contohnya):
-<br>
-
-**python scheduler.py --quantum 100 --utils 30,60,90 --proc P1=300 --proc P2=200 --proc P3=100**
-<br>
-
-Penjelasan:
-* **python scheduler.py**: masukin filenya
-* **--quantum 100**: masukin nilai quantumnya
-* **--utils 30,60,90**: ini itu CPU Utilizationnya, jadi P1 dapat 30%, P2 dapat 60%, & P3 dapat 90%
-* **--proc**: ini untuk membuat **Process**, jadi "--proc P1=300" berarti P1 memiliki burst time 300 
-* **--proc P3=100,60/50**: ini maksudnya kalau pakai I/O Bound, jadi kalau I/O Bound ini si CPU dipakai oleh prosess lain daripada dia nunggu suatu prosess yang belum selesai. Tidak bisa ada dua CPU Bound (100 & 60) jika tidak ada satu I/O Bound (50)
+* **CPU usage > 80%**: q_new = q - (20% * q)
 
 <br>
+<br>
 
-## Kedepannya
-Masih ada yang perlu diperbaiki kayak:
-* belum bisa add Arrival Time
-* apakah sesuai yang diminta (mingdep nanti kita tanya)
+## How to Use
 
-setelah dicek lalu sudah benar, kita lanjut ke pembuatan vidio
+First, build the program:
+
+```bash
+gcc -std=c11 -O2 -Wall -Wextra -o scheduler scheduler.c -lm
+```
+
+Or use `make`:
+
+```bash
+make
+```
+
+On Windows, the same source builds with MSVC:
+
+```bat
+cl /std:c11 /O2 scheduler.c
+```
+
+The application is used as follows (this is an example; use `scheduler.exe` on Windows):
+
+<br>
+
+**./scheduler --quantum 100 --utils 30,60,90 --proc P1=300 --proc P2=200 --proc P3=100**
+
+<br>
+
+Explanation:
+
+* **scheduler**: the compiled program
+* **--quantum 100**: set the quantum value
+* **--utils 30,60,90**: these are the CPU Utilization values, so P1 gets 30%, P2 gets 60%, and P3 gets 90%
+* **--proc**: this creates a **Process**, so "--proc P1=300" means P1 has a burst time of 300
+* **--proc P3=100,60/50**: this is for an I/O-bound process, so the part after `/` is the I/O burst. While a process waits for its I/O, the CPU is used by another process. Two CPU bursts (100 & 60) cannot exist without one I/O burst (50) between them.
+
+<br>
+
+Other options:
+
+* **--speed 100**: simulated milliseconds per real second for the live animation (default 100; 0 disables the animation). The animation only appears in an interactive terminal.
+* When run without arguments, the program uses the defaults: quantum 100, utilization cycle 30,60,90,30,60,90,30, and processes P1=200, P2=40,30/80, P3=100,50/50.
+
+<br>
+
+The program runs both schedulers on the same workload and prints the per-round table, the per-process metrics (CT, TAT, CPU, I/O, WT), and a comparison between Dynamic RR and Traditional RR.
+
+<br>
+
+## Future Work
+
+There are still things that need to be improved, such as:
+
+* arrival time cannot be added yet
+* whether this matches what was requested (we will ask next week)
+
+After it has been checked and is correct, we will continue with the video.

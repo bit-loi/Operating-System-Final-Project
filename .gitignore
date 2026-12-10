@@ -1,0 +1,8 @@
+# Build outputs
+scheduler
+scheduler.exe
+scheduler-msvc.exe
+*.obj
+
+# Local editor/tooling settings
+.github/instructions/

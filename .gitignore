@@ -6,3 +6,4 @@ scheduler-msvc.exe
 
 # Local editor/tooling settings
 .github/instructions/
+.opencode/memory/

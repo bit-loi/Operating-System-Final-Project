@@ -56,7 +56,7 @@ If:
 First, build the program:
 
 ```bash
-gcc -std=c11 -O2 -Wall -Wextra -o scheduler scheduler.c -lm
+gcc -std=c11 -O2 -Wall -Wextra -Isrc -o scheduler src/*.c -lm
 ```
 
 Or use `make`:
@@ -65,10 +65,10 @@ Or use `make`:
 make
 ```
 
-On Windows, the same source builds with MSVC:
+On Windows, the same sources build with MSVC:
 
 ```bat
-cl /std:c11 /O2 scheduler.c
+cl /std:c11 /O2 /Isrc src\*.c /Fe:scheduler.exe
 ```
 
 The application is used as follows (this is an example; use `scheduler.exe` on Windows):
@@ -97,6 +97,24 @@ Other options:
 <br>
 
 The program runs both schedulers on the same workload and prints the per-round table, the per-process metrics (CT, TAT, CPU, I/O, WT), and a comparison between Dynamic RR and Traditional RR.
+
+<br>
+
+## Project Structure
+
+The program is split into modules under `src/`, one responsibility per file:
+
+| File | Responsibility |
+| --- | --- |
+| `src/main.c` | Command line options and program flow |
+| `src/process.c`, `src/process.h` | Process and number-list parsing |
+| `src/scheduler.c`, `src/scheduler.h` | Round Robin engine (Traditional and Dynamic) |
+| `src/liveview.c`, `src/liveview.h` | Live terminal animation |
+| `src/report.c`, `src/report.h` | Per-round tables, metrics, and comparison report |
+| `src/platform.c`, `src/platform.h` | OS-specific console, sleep, and TTY helpers |
+| `src/util.c`, `src/util.h` | Rounding, formatting, math, and memory helpers |
+
+`main.c` parses the input, runs `simulate()` from the scheduler module, and passes the resulting `Result` to the report module. The live animation is optional: the scheduler calls `liveview_draw()` through a `SimConfig.view` callback only when stdout is an interactive terminal and `--speed` is not 0.
 
 <br>
 
